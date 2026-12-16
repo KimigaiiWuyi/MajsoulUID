@@ -211,6 +211,10 @@
     "req": ".lq.ReqCheckPrivacy",
     "resp": ".lq.ResCommon"
   },
+  ".lq.Lobby.chestNewActivitySelect": {
+    "req": ".lq.ReqChestNewActivitySelect",
+    "resp": ".lq.ResCommon"
+  },
   ".lq.Lobby.clientMessage": {
     "req": ".lq.ReqClientMessage",
     "resp": ".lq.ResCommon"
@@ -261,6 +265,10 @@
   },
   ".lq.Lobby.composeShard": {
     "req": ".lq.ReqComposeShard",
+    "resp": ".lq.ResCommon"
+  },
+  ".lq.Lobby.confirmPeakSeason": {
+    "req": ".lq.ReqPeakSeasonConfirm",
     "resp": ".lq.ResCommon"
   },
   ".lq.Lobby.createAlipayAppOrder": {
@@ -619,6 +627,10 @@
     "req": ".lq.ReqCommon",
     "resp": ".lq.ResCharacterInfo"
   },
+  ".lq.Lobby.fetchChestInfo": {
+    "req": ".lq.ReqCommon",
+    "resp": ".lq.ResFetchChestInfo"
+  },
   ".lq.Lobby.fetchClientValue": {
     "req": ".lq.ReqCommon",
     "resp": ".lq.ResClientValue"
@@ -827,6 +839,10 @@
     "req": ".lq.ReqFetchOauth2",
     "resp": ".lq.ResFetchOauth2"
   },
+  ".lq.Lobby.fetchPeakSeasonData": {
+    "req": ".lq.ReqCommon",
+    "resp": ".lq.ResPeakSeasonData"
+  },
   ".lq.Lobby.fetchPhoneLoginBind": {
     "req": ".lq.ReqCommon",
     "resp": ".lq.ResFetchPhoneLoginBind"
@@ -894,6 +910,14 @@
   ".lq.Lobby.fetchRoom": {
     "req": ".lq.ReqCommon",
     "resp": ".lq.ResSelfRoom"
+  },
+  ".lq.Lobby.fetchSeasonInfo": {
+    "req": ".lq.ReqSeasonInfo",
+    "resp": ".lq.ResSeasonInfo"
+  },
+  ".lq.Lobby.fetchSeasonLeaderboard": {
+    "req": ".lq.ReqSeasonLeaderboard",
+    "resp": ".lq.ResSeasonLeaderboard"
   },
   ".lq.Lobby.fetchSeerInfo": {
     "req": ".lq.ReqCommon",
@@ -1549,6 +1573,10 @@
   },
   ".lq.Lobby.setRandomCharacter": {
     "req": ".lq.ReqRandomCharacter",
+    "resp": ".lq.ResCommon"
+  },
+  ".lq.Lobby.setRankDisplayPreference": {
+    "req": ".lq.ReqSetRankDisplayPreference",
     "resp": ".lq.ResCommon"
   },
   ".lq.Lobby.setVerifiedHidden": {

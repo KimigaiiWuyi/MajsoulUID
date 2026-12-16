@@ -53,6 +53,12 @@
     "character_id": 200001,
     "path": "deco/character/yiji_kxj"
   },
+  "400108": {
+    "id": 400108,
+    "name": "欢颂邀约",
+    "character_id": 200001,
+    "path": "deco/character/400108"
+  },
   "400201": {
     "id": 400201,
     "name": "二阶堂美树",
@@ -359,6 +365,12 @@
     "character_id": 200008,
     "path": "deco/character/jiutiao_kxj"
   },
+  "400808": {
+    "id": 400808,
+    "name": "温愈之境",
+    "character_id": 200008,
+    "path": "deco/character/400808"
+  },
   "400901": {
     "id": 400901,
     "name": "泽尼娅",
@@ -460,6 +472,12 @@
     "name": "悸动之夏",
     "character_id": 200011,
     "path": "deco/character/401105"
+  },
+  "401106": {
+    "id": 401106,
+    "name": "温愈之境",
+    "character_id": 200011,
+    "path": "deco/character/401106"
   },
   "401201": {
     "id": 401201,
@@ -748,6 +766,12 @@
     "name": "圣谛遗章",
     "character_id": 200019,
     "path": "deco/character/xiaoniaoyouchutian_xl"
+  },
+  "401908": {
+    "id": 401908,
+    "name": "温愈之境",
+    "character_id": 200019,
+    "path": "deco/character/401908"
   },
   "402001": {
     "id": 402001,
@@ -1048,6 +1072,12 @@
     "name": "校园微风",
     "character_id": 200028,
     "path": "deco/character/tengbenqiluo_kxj"
+  },
+  "402807": {
+    "id": 402807,
+    "name": "欢颂邀约",
+    "character_id": 200028,
+    "path": "deco/character/402807"
   },
   "402901": {
     "id": 402901,
@@ -1522,6 +1552,12 @@
     "name": "不寐之绊",
     "character_id": 200045,
     "path": "deco/character/404505"
+  },
+  "404506": {
+    "id": 404506,
+    "name": "欢颂邀约",
+    "character_id": 200045,
+    "path": "deco/character/404506"
   },
   "404601": {
     "id": 404601,
@@ -2981,6 +3017,12 @@
     "character_id": 20000120,
     "path": "deco/character/jinwu_0"
   },
+  "40012003": {
+    "id": 40012003,
+    "name": "欢颂邀约",
+    "character_id": 20000120,
+    "path": "deco/character/40012003"
+  },
   "40012101": {
     "id": 40012101,
     "name": "赤麟",
@@ -3166,5 +3208,29 @@
     "name": "于遥远之地",
     "character_id": 20000131,
     "path": "deco/character/40013103"
+  },
+  "40013201": {
+    "id": 40013201,
+    "name": "阿南刻",
+    "character_id": 20000132,
+    "path": "deco/character/40013201"
+  },
+  "40013202": {
+    "id": 40013202,
+    "name": "契约",
+    "character_id": 20000132,
+    "path": "deco/character/40013202"
+  },
+  "40013301": {
+    "id": 40013301,
+    "name": "狛良",
+    "character_id": 20000133,
+    "path": "deco/character/40013301"
+  },
+  "40013302": {
+    "id": 40013302,
+    "name": "契约",
+    "character_id": 20000133,
+    "path": "deco/character/40013302"
   }
 }

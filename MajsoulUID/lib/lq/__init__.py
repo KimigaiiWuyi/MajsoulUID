@@ -98,6 +98,9 @@ class Account(betterproto.Message):
     loading_image: List[int] = betterproto.uint32_field(30)
     favorite_hu: List["FavoriteHu"] = betterproto.message_field(34)
     badges: List["AccountBadge"] = betterproto.message_field(35)
+    peak_mr_list: List["AccountPeakMrEntry"] = betterproto.message_field(36)
+    rank_display_preference: int = betterproto.uint32_field(37)
+    faith: int = betterproto.int32_field(38)
 
 
 @dataclass(eq=False, repr=False)
@@ -130,6 +133,16 @@ class AccountBadge(betterproto.Message):
     id: int = betterproto.uint32_field(1)
     achieved_time: int = betterproto.uint32_field(2)
     achieved_counter: int = betterproto.uint32_field(3)
+
+
+@dataclass(eq=False, repr=False)
+class AccountPeakMrEntry(betterproto.Message):
+    category: int = betterproto.uint32_field(1)
+    season_id: int = betterproto.uint32_field(2)
+    mr: int = betterproto.uint32_field(3)
+    game_count: int = betterproto.uint32_field(4)
+    invitation_confirmed: bool = betterproto.bool_field(5)
+    rank: int = betterproto.uint32_field(6)
 
 
 @dataclass(eq=False, repr=False)
@@ -191,6 +204,9 @@ class AccountActivityUpdate(betterproto.Message):
         betterproto.message_field(23)
     )
     work_shop_data: List["ActivityMajWorkshopChanges"] = betterproto.message_field(24)
+    chest_shop_discount_data: List["ChestShopDiscountActivityData"] = (
+        betterproto.message_field(25)
+    )
 
 
 @dataclass(eq=False, repr=False)
@@ -219,6 +235,8 @@ class AccountCacheView(betterproto.Message):
     ban_deadline: int = betterproto.uint32_field(16)
     comment_ban: int = betterproto.uint32_field(17)
     ban_state: int = betterproto.uint32_field(18)
+    peak_mr_list: List["PeakMrItem"] = betterproto.message_field(19)
+    rank_display_preference: int = betterproto.uint32_field(20)
 
 
 @dataclass(eq=False, repr=False)
@@ -1730,6 +1748,13 @@ class Character(betterproto.Message):
 
 
 @dataclass(eq=False, repr=False)
+class ChestBindData(betterproto.Message):
+    bind_id: int = betterproto.uint32_field(1)
+    total_open_count: int = betterproto.uint32_field(2)
+    face_black_count: int = betterproto.uint32_field(3)
+
+
+@dataclass(eq=False, repr=False)
 class ChestData(betterproto.Message):
     chest_id: int = betterproto.uint32_field(1)
     total_open_count: int = betterproto.uint32_field(2)
@@ -1743,6 +1768,51 @@ class ChestDataV2(betterproto.Message):
     total_open_count: int = betterproto.uint32_field(2)
     face_black_count: int = betterproto.uint32_field(3)
     ticket_face_black_count: int = betterproto.uint32_field(4)
+
+
+@dataclass(eq=False, repr=False)
+class ChestDiscountActivityData(betterproto.Message):
+    activity_id: int = betterproto.uint32_field(1)
+    open_count: int = betterproto.uint32_field(2)
+
+
+@dataclass(eq=False, repr=False)
+class ChestInfoDataV3(betterproto.Message):
+    version: int = betterproto.uint32_field(1)
+    bind_data: List["ChestBindData"] = betterproto.message_field(3)
+    chest_new_activity: List["ChestNewActivityData"] = betterproto.message_field(4)
+    chest_discount_activity: List["ChestDiscountActivityData"] = (
+        betterproto.message_field(5)
+    )
+
+
+@dataclass(eq=False, repr=False)
+class ChestNewActivityData(betterproto.Message):
+    activity_id: int = betterproto.uint32_field(1)
+    new_records: List["ChestNewActivityDataChestNewRecord"] = betterproto.message_field(
+        2
+    )
+    open_count: int = betterproto.uint32_field(3)
+    chest_id: int = betterproto.uint32_field(4)
+
+
+@dataclass(eq=False, repr=False)
+class ChestNewActivityDataChestNewRecord(betterproto.Message):
+    resource_id: int = betterproto.uint32_field(1)
+    resource_count: int = betterproto.uint32_field(2)
+    time: int = betterproto.uint32_field(3)
+
+
+@dataclass(eq=False, repr=False)
+class ChestShopBoughtRecordData(betterproto.Message):
+    group_id: int = betterproto.uint32_field(1)
+    bought_count: int = betterproto.uint32_field(2)
+
+
+@dataclass(eq=False, repr=False)
+class ChestShopDiscountActivityData(betterproto.Message):
+    activity_id: int = betterproto.uint32_field(1)
+    bought_record: List["ChestShopBoughtRecordData"] = betterproto.message_field(2)
 
 
 @dataclass(eq=False, repr=False)
@@ -2182,6 +2252,8 @@ class GameEndResultPlayerItem(betterproto.Message):
     part_point_2: int = betterproto.int32_field(4)
     grading_score: int = betterproto.int32_field(5)
     gold: int = betterproto.int32_field(6)
+    origin_mr: int = betterproto.uint32_field(7)
+    final_mr: int = betterproto.uint32_field(8)
 
 
 @dataclass(eq=False, repr=False)
@@ -2227,6 +2299,8 @@ class GameFinalSnapshotFinalPlayer(betterproto.Message):
     part_point_2: int = betterproto.int32_field(4)
     grading_score: int = betterproto.int32_field(5)
     gold: int = betterproto.int32_field(6)
+    origin_mr: int = betterproto.uint32_field(7)
+    final_mr: int = betterproto.uint32_field(8)
 
 
 @dataclass(eq=False, repr=False)
@@ -2269,6 +2343,9 @@ class GameMetaData(betterproto.Message):
     mode_id: int = betterproto.uint32_field(2)
     contest_uid: int = betterproto.uint32_field(3)
     contest_info: "ContestGameMetaData" = betterproto.message_field(4)
+    peak_season_id: int = betterproto.uint32_field(5)
+    peak_category: int = betterproto.uint32_field(6)
+    peak_mr_list: List["PeakMrItem"] = betterproto.message_field(7)
 
 
 @dataclass(eq=False, repr=False)
@@ -2576,6 +2653,16 @@ class PaymentSettingV2PaymentSettingUnit(betterproto.Message):
 
 
 @dataclass(eq=False, repr=False)
+class PeakMrItem(betterproto.Message):
+    category: int = betterproto.uint32_field(1)
+    season_id: int = betterproto.uint32_field(2)
+    mr: int = betterproto.uint32_field(3)
+    game_count: int = betterproto.uint32_field(4)
+    rank: int = betterproto.uint32_field(5)
+    account_id: int = betterproto.uint32_field(6)
+
+
+@dataclass(eq=False, repr=False)
 class PlayerBaseView(betterproto.Message):
     account_id: int = betterproto.uint32_field(1)
     avatar_id: int = betterproto.uint32_field(2)
@@ -2586,6 +2673,8 @@ class PlayerBaseView(betterproto.Message):
     avatar_frame: int = betterproto.uint32_field(7)
     verified: int = betterproto.uint32_field(8)
     is_banned: int = betterproto.uint32_field(9)
+    peak_mr_list: List["PeakMrItem"] = betterproto.message_field(10)
+    rank_display_preference: int = betterproto.uint32_field(11)
 
 
 @dataclass(eq=False, repr=False)
@@ -2602,6 +2691,9 @@ class PlayerGameView(betterproto.Message):
     views: List["ViewSlot"] = betterproto.message_field(10)
     team_id: int = betterproto.uint32_field(11)
     team_name: str = betterproto.string_field(12)
+    peak_mr_list: List["PeakMrItem"] = betterproto.message_field(13)
+    rank_display_preference: int = betterproto.uint32_field(14)
+    peak_template_id: int = betterproto.uint32_field(15)
 
 
 @dataclass(eq=False, repr=False)
@@ -2872,6 +2964,10 @@ class RecordPlayerResult(betterproto.Message):
     action_zimo: int = betterproto.uint32_field(12)
     action_chong: int = betterproto.uint32_field(13)
     verified: int = betterproto.uint32_field(14)
+    origin_mr: int = betterproto.uint32_field(15)
+    final_mr: int = betterproto.uint32_field(16)
+    origin_mr_rank: int = betterproto.uint32_field(17)
+    peak_template_id: int = betterproto.uint32_field(18)
 
 
 @dataclass(eq=False, repr=False)
@@ -5693,6 +5789,7 @@ class ReqBuyFestivalProposal(betterproto.Message):
 class ReqBuyFromChestShop(betterproto.Message):
     goods_id: int = betterproto.uint32_field(1)
     count: int = betterproto.uint32_field(2)
+    price: int = betterproto.uint32_field(3)
 
 
 @dataclass(eq=False, repr=False)
@@ -5791,6 +5888,12 @@ class ReqCheckPrivacy(betterproto.Message):
 class ReqCheckPrivacyVersions(betterproto.Message):
     version: str = betterproto.string_field(1)
     type: int = betterproto.uint32_field(3)
+
+
+@dataclass(eq=False, repr=False)
+class ReqChestNewActivitySelect(betterproto.Message):
+    activity_id: int = betterproto.uint32_field(1)
+    chest_id: int = betterproto.uint32_field(2)
 
 
 @dataclass(eq=False, repr=False)
@@ -7164,6 +7267,7 @@ class ReqOpenChest(betterproto.Message):
     use_ticket: bool = betterproto.bool_field(3)
     choose_up_activity_id: int = betterproto.uint32_field(4)
     choose_group_activity_id: int = betterproto.uint32_field(5)
+    chest_new_activity_id: int = betterproto.uint32_field(6)
 
 
 @dataclass(eq=False, repr=False)
@@ -7200,6 +7304,11 @@ class ReqOpenRandomRewardItem(betterproto.Message):
 @dataclass(eq=False, repr=False)
 class ReqPayMonthTicket(betterproto.Message):
     ticket_id: int = betterproto.uint32_field(1)
+
+
+@dataclass(eq=False, repr=False)
+class ReqPeakSeasonConfirm(betterproto.Message):
+    season_id: int = betterproto.uint32_field(1)
 
 
 @dataclass(eq=False, repr=False)
@@ -7465,6 +7574,18 @@ class ReqSearchAccountByPattern(betterproto.Message):
 
 
 @dataclass(eq=False, repr=False)
+class ReqSeasonInfo(betterproto.Message):
+    season_type: int = betterproto.uint32_field(1)
+
+
+@dataclass(eq=False, repr=False)
+class ReqSeasonLeaderboard(betterproto.Message):
+    season_type: int = betterproto.uint32_field(1)
+    season_id: int = betterproto.uint32_field(2)
+    dimension: int = betterproto.uint32_field(3)
+
+
+@dataclass(eq=False, repr=False)
 class ReqSelectChestChooseGroupActivity(betterproto.Message):
     activity_id: int = betterproto.uint32_field(1)
     selection: int = betterproto.uint32_field(2)
@@ -7556,6 +7677,11 @@ class ReqSetHiddenHandsView(betterproto.Message):
 @dataclass(eq=False, repr=False)
 class ReqSetLoadingImage(betterproto.Message):
     images: List[int] = betterproto.uint32_field(1)
+
+
+@dataclass(eq=False, repr=False)
+class ReqSetRankDisplayPreference(betterproto.Message):
+    type: int = betterproto.uint32_field(1)
 
 
 @dataclass(eq=False, repr=False)
@@ -8016,6 +8142,9 @@ class ResAccountActivityData(betterproto.Message):
         38
     )
     mmo_data: List["ActivityMmoData"] = betterproto.message_field(39)
+    chest_shop_discount_data: List["ChestShopDiscountActivityData"] = (
+        betterproto.message_field(40)
+    )
 
 
 @dataclass(eq=False, repr=False)
@@ -8210,9 +8339,9 @@ class ResBuyFestivalProposal(betterproto.Message):
 @dataclass(eq=False, repr=False)
 class ResBuyFromChestShop(betterproto.Message):
     error: "Error" = betterproto.message_field(1)
-    chest_id: int = betterproto.uint32_field(2)
-    consume_count: int = betterproto.uint32_field(3)
-    faith_count: int = betterproto.int32_field(4)
+    chest_discount_activity: List["ChestShopDiscountActivityData"] = (
+        betterproto.message_field(5)
+    )
 
 
 @dataclass(eq=False, repr=False)
@@ -8768,6 +8897,10 @@ class ResFetchAccountInfoExtraAccountInfoGameRecordAccountGameResult(
     seat: int = betterproto.uint32_field(7)
     level: "AccountLevel" = betterproto.message_field(8)
     level3: "AccountLevel" = betterproto.message_field(9)
+    origin_mr: int = betterproto.uint32_field(10)
+    final_mr: int = betterproto.uint32_field(11)
+    origin_mr_rank: int = betterproto.uint32_field(12)
+    peak_template_id: int = betterproto.uint32_field(13)
 
 
 @dataclass(eq=False, repr=False)
@@ -8864,6 +8997,12 @@ class ResFetchChallengeInfo(betterproto.Message):
     match_count: int = betterproto.uint32_field(5)
     ticket_id: int = betterproto.uint32_field(6)
     rewarded_season: List[int] = betterproto.uint32_field(7)
+
+
+@dataclass(eq=False, repr=False)
+class ResFetchChestInfo(betterproto.Message):
+    error: "Error" = betterproto.message_field(1)
+    chest_info: "ChestInfoDataV3" = betterproto.message_field(2)
 
 
 @dataclass(eq=False, repr=False)
@@ -9121,6 +9260,8 @@ class ResFetchInfo(betterproto.Message):
     seer_info: "ResFetchSeerInfo" = betterproto.message_field(33)
     annual_report_info: "ResFetchAnnualReportInfo" = betterproto.message_field(34)
     recharge_info: "ResFetchRechargeInfo" = betterproto.message_field(35)
+    peak_season_data: "ResPeakSeasonData" = betterproto.message_field(36)
+    chest_info: "ResFetchChestInfo" = betterproto.message_field(37)
 
 
 @dataclass(eq=False, repr=False)
@@ -9749,16 +9890,9 @@ class ResMarathonActivityStartRace(betterproto.Message):
 class ResMisc(betterproto.Message):
     error: "Error" = betterproto.message_field(1)
     recharged_list: List[int] = betterproto.uint32_field(2)
-    faiths: List["ResMiscMiscFaithData"] = betterproto.message_field(3)
     verified_hidden: int = betterproto.uint32_field(4)
     verified_value: int = betterproto.uint32_field(5)
     disable_room_random_bot_char: int = betterproto.uint32_field(6)
-
-
-@dataclass(eq=False, repr=False)
-class ResMiscMiscFaithData(betterproto.Message):
-    faith_id: int = betterproto.uint32_field(1)
-    count: int = betterproto.int32_field(2)
 
 
 @dataclass(eq=False, repr=False)
@@ -9942,10 +10076,10 @@ class ResOpenChest(betterproto.Message):
     error: "Error" = betterproto.message_field(1)
     results: List["OpenResult"] = betterproto.message_field(2)
     total_open_count: int = betterproto.uint32_field(3)
-    faith_count: int = betterproto.uint32_field(4)
     chest_replace_up: List["ResOpenChestChestReplaceCountData"] = (
         betterproto.message_field(5)
     )
+    chest_info: "ChestInfoDataV3" = betterproto.message_field(6)
 
 
 @dataclass(eq=False, repr=False)
@@ -9980,6 +10114,23 @@ class ResPayMonthTicket(betterproto.Message):
     error: "Error" = betterproto.message_field(1)
     resource_id: int = betterproto.uint32_field(2)
     resource_count: int = betterproto.uint32_field(3)
+
+
+@dataclass(eq=False, repr=False)
+class ResPeakSeasonData(betterproto.Message):
+    error: "Error" = betterproto.message_field(1)
+    peak_mr_list: List["ResPeakSeasonDataPeakMrEntry"] = betterproto.message_field(2)
+    rank_display_preference: int = betterproto.uint32_field(3)
+
+
+@dataclass(eq=False, repr=False)
+class ResPeakSeasonDataPeakMrEntry(betterproto.Message):
+    category: int = betterproto.uint32_field(1)
+    season_id: int = betterproto.uint32_field(2)
+    mr: int = betterproto.uint32_field(3)
+    game_count: int = betterproto.uint32_field(4)
+    invitation_confirmed: bool = betterproto.bool_field(5)
+    rank: int = betterproto.uint32_field(6)
 
 
 @dataclass(eq=False, repr=False)
@@ -10290,6 +10441,37 @@ class ResSearchAccountByPattern(betterproto.Message):
     is_finished: bool = betterproto.bool_field(2)
     match_accounts: List[int] = betterproto.uint32_field(3)
     decode_id: int = betterproto.uint32_field(4)
+
+
+@dataclass(eq=False, repr=False)
+class ResSeasonInfo(betterproto.Message):
+    error: "Error" = betterproto.message_field(1)
+    season_list: List["ResSeasonInfoSeasonInfo"] = betterproto.message_field(2)
+
+
+@dataclass(eq=False, repr=False)
+class ResSeasonInfoSeasonInfo(betterproto.Message):
+    season_type: int = betterproto.uint32_field(1)
+    season_id: int = betterproto.uint32_field(2)
+    start_time: int = betterproto.uint32_field(3)
+    end_time: int = betterproto.uint32_field(4)
+    state: int = betterproto.uint32_field(5)
+    template_id: int = betterproto.uint32_field(6)
+
+
+@dataclass(eq=False, repr=False)
+class ResSeasonLeaderboard(betterproto.Message):
+    error: "Error" = betterproto.message_field(1)
+    items: List["ResSeasonLeaderboardItem"] = betterproto.message_field(2)
+    self_rank: int = betterproto.uint32_field(3)
+
+
+@dataclass(eq=False, repr=False)
+class ResSeasonLeaderboardItem(betterproto.Message):
+    account_id: int = betterproto.uint32_field(1)
+    score: int = betterproto.int64_field(2)
+    count: int = betterproto.uint32_field(3)
+    data: str = betterproto.string_field(4)
 
 
 @dataclass(eq=False, repr=False)
@@ -10871,6 +11053,10 @@ class NotifyGameFinishRewardV2(betterproto.Message):
         5
     )
     badges: List["BadgeAchieveProgress"] = betterproto.message_field(6)
+    mr_change_list: List["NotifyGameFinishRewardV2MrChange"] = (
+        betterproto.message_field(7)
+    )
+    peak_template_id: int = betterproto.uint32_field(8)
 
 
 @dataclass(eq=False, repr=False)
@@ -10902,6 +11088,16 @@ class NotifyGameFinishRewardV2CharacterGift(betterproto.Message):
     final: int = betterproto.uint32_field(2)
     add: int = betterproto.uint32_field(3)
     is_graded: bool = betterproto.bool_field(4)
+
+
+@dataclass(eq=False, repr=False)
+class NotifyGameFinishRewardV2MrChange(betterproto.Message):
+    account_id: int = betterproto.uint32_field(1)
+    category: int = betterproto.uint32_field(2)
+    origin: int = betterproto.uint32_field(3)
+    final: int = betterproto.uint32_field(4)
+    origin_rank: int = betterproto.uint32_field(5)
+    final_rank: int = betterproto.uint32_field(6)
 
 
 @dataclass(eq=False, repr=False)
@@ -10949,6 +11145,15 @@ class NotifyMatchGameStart(betterproto.Message):
     game_uuid: str = betterproto.string_field(3)
     match_mode_id: int = betterproto.uint32_field(4)
     location: str = betterproto.string_field(5)
+    mr_list: List["NotifyMatchGameStartMrItem"] = betterproto.message_field(6)
+
+
+@dataclass(eq=False, repr=False)
+class NotifyMatchGameStartMrItem(betterproto.Message):
+    account_id: int = betterproto.uint32_field(1)
+    mr: int = betterproto.uint32_field(2)
+    category: int = betterproto.uint32_field(3)
+    rank: int = betterproto.uint32_field(4)
 
 
 @dataclass(eq=False, repr=False)
@@ -11985,6 +12190,23 @@ class LobbyStub(betterproto.ServiceStub):
             metadata=metadata,
         )
 
+    async def chest_new_activity_select(
+        self,
+        req_chest_new_activity_select: "ReqChestNewActivitySelect",
+        *,
+        timeout: Optional[float] = None,
+        deadline: Optional["Deadline"] = None,
+        metadata: Optional["MetadataLike"] = None
+    ) -> "ResCommon":
+        return await self._unary_unary(
+            "/lq.Lobby/chestNewActivitySelect",
+            req_chest_new_activity_select,
+            ResCommon,
+            timeout=timeout,
+            deadline=deadline,
+            metadata=metadata,
+        )
+
     async def client_message(
         self,
         req_client_message: "ReqClientMessage",
@@ -12200,6 +12422,23 @@ class LobbyStub(betterproto.ServiceStub):
         return await self._unary_unary(
             "/lq.Lobby/composeShard",
             req_compose_shard,
+            ResCommon,
+            timeout=timeout,
+            deadline=deadline,
+            metadata=metadata,
+        )
+
+    async def confirm_peak_season(
+        self,
+        req_peak_season_confirm: "ReqPeakSeasonConfirm",
+        *,
+        timeout: Optional[float] = None,
+        deadline: Optional["Deadline"] = None,
+        metadata: Optional["MetadataLike"] = None
+    ) -> "ResCommon":
+        return await self._unary_unary(
+            "/lq.Lobby/confirmPeakSeason",
+            req_peak_season_confirm,
             ResCommon,
             timeout=timeout,
             deadline=deadline,
@@ -13719,6 +13958,23 @@ class LobbyStub(betterproto.ServiceStub):
             metadata=metadata,
         )
 
+    async def fetch_chest_info(
+        self,
+        req_common: "ReqCommon",
+        *,
+        timeout: Optional[float] = None,
+        deadline: Optional["Deadline"] = None,
+        metadata: Optional["MetadataLike"] = None
+    ) -> "ResFetchChestInfo":
+        return await self._unary_unary(
+            "/lq.Lobby/fetchChestInfo",
+            req_common,
+            ResFetchChestInfo,
+            timeout=timeout,
+            deadline=deadline,
+            metadata=metadata,
+        )
+
     async def fetch_client_value(
         self,
         req_common: "ReqCommon",
@@ -14603,6 +14859,23 @@ class LobbyStub(betterproto.ServiceStub):
             metadata=metadata,
         )
 
+    async def fetch_peak_season_data(
+        self,
+        req_common: "ReqCommon",
+        *,
+        timeout: Optional[float] = None,
+        deadline: Optional["Deadline"] = None,
+        metadata: Optional["MetadataLike"] = None
+    ) -> "ResPeakSeasonData":
+        return await self._unary_unary(
+            "/lq.Lobby/fetchPeakSeasonData",
+            req_common,
+            ResPeakSeasonData,
+            timeout=timeout,
+            deadline=deadline,
+            metadata=metadata,
+        )
+
     async def fetch_phone_login_bind(
         self,
         req_common: "ReqCommon",
@@ -14887,6 +15160,40 @@ class LobbyStub(betterproto.ServiceStub):
             "/lq.Lobby/fetchRoom",
             req_common,
             ResSelfRoom,
+            timeout=timeout,
+            deadline=deadline,
+            metadata=metadata,
+        )
+
+    async def fetch_season_info(
+        self,
+        req_season_info: "ReqSeasonInfo",
+        *,
+        timeout: Optional[float] = None,
+        deadline: Optional["Deadline"] = None,
+        metadata: Optional["MetadataLike"] = None
+    ) -> "ResSeasonInfo":
+        return await self._unary_unary(
+            "/lq.Lobby/fetchSeasonInfo",
+            req_season_info,
+            ResSeasonInfo,
+            timeout=timeout,
+            deadline=deadline,
+            metadata=metadata,
+        )
+
+    async def fetch_season_leaderboard(
+        self,
+        req_season_leaderboard: "ReqSeasonLeaderboard",
+        *,
+        timeout: Optional[float] = None,
+        deadline: Optional["Deadline"] = None,
+        metadata: Optional["MetadataLike"] = None
+    ) -> "ResSeasonLeaderboard":
+        return await self._unary_unary(
+            "/lq.Lobby/fetchSeasonLeaderboard",
+            req_season_leaderboard,
+            ResSeasonLeaderboard,
             timeout=timeout,
             deadline=deadline,
             metadata=metadata,
@@ -17680,6 +17987,23 @@ class LobbyStub(betterproto.ServiceStub):
             metadata=metadata,
         )
 
+    async def set_rank_display_preference(
+        self,
+        req_set_rank_display_preference: "ReqSetRankDisplayPreference",
+        *,
+        timeout: Optional[float] = None,
+        deadline: Optional["Deadline"] = None,
+        metadata: Optional["MetadataLike"] = None
+    ) -> "ResCommon":
+        return await self._unary_unary(
+            "/lq.Lobby/setRankDisplayPreference",
+            req_set_rank_display_preference,
+            ResCommon,
+            timeout=timeout,
+            deadline=deadline,
+            metadata=metadata,
+        )
+
     async def set_verified_hidden(
         self,
         req_set_verified_hidden: "ReqSetVerifiedHidden",
@@ -19277,6 +19601,11 @@ class LobbyBase(ServiceBase):
     async def check_privacy(self, req_check_privacy: "ReqCheckPrivacy") -> "ResCommon":
         raise grpclib.GRPCError(grpclib.const.Status.UNIMPLEMENTED)
 
+    async def chest_new_activity_select(
+        self, req_chest_new_activity_select: "ReqChestNewActivitySelect"
+    ) -> "ResCommon":
+        raise grpclib.GRPCError(grpclib.const.Status.UNIMPLEMENTED)
+
     async def client_message(
         self, req_client_message: "ReqClientMessage"
     ) -> "ResCommon":
@@ -19339,6 +19668,11 @@ class LobbyBase(ServiceBase):
         raise grpclib.GRPCError(grpclib.const.Status.UNIMPLEMENTED)
 
     async def compose_shard(self, req_compose_shard: "ReqComposeShard") -> "ResCommon":
+        raise grpclib.GRPCError(grpclib.const.Status.UNIMPLEMENTED)
+
+    async def confirm_peak_season(
+        self, req_peak_season_confirm: "ReqPeakSeasonConfirm"
+    ) -> "ResCommon":
         raise grpclib.GRPCError(grpclib.const.Status.UNIMPLEMENTED)
 
     async def create_alipay_app_order(
@@ -19758,6 +20092,9 @@ class LobbyBase(ServiceBase):
     async def fetch_character_info(self, req_common: "ReqCommon") -> "ResCharacterInfo":
         raise grpclib.GRPCError(grpclib.const.Status.UNIMPLEMENTED)
 
+    async def fetch_chest_info(self, req_common: "ReqCommon") -> "ResFetchChestInfo":
+        raise grpclib.GRPCError(grpclib.const.Status.UNIMPLEMENTED)
+
     async def fetch_client_value(self, req_common: "ReqCommon") -> "ResClientValue":
         raise grpclib.GRPCError(grpclib.const.Status.UNIMPLEMENTED)
 
@@ -20006,6 +20343,11 @@ class LobbyBase(ServiceBase):
     ) -> "ResFetchOauth2":
         raise grpclib.GRPCError(grpclib.const.Status.UNIMPLEMENTED)
 
+    async def fetch_peak_season_data(
+        self, req_common: "ReqCommon"
+    ) -> "ResPeakSeasonData":
+        raise grpclib.GRPCError(grpclib.const.Status.UNIMPLEMENTED)
+
     async def fetch_phone_login_bind(
         self, req_common: "ReqCommon"
     ) -> "ResFetchPhoneLoginBind":
@@ -20086,6 +20428,16 @@ class LobbyBase(ServiceBase):
         raise grpclib.GRPCError(grpclib.const.Status.UNIMPLEMENTED)
 
     async def fetch_room(self, req_common: "ReqCommon") -> "ResSelfRoom":
+        raise grpclib.GRPCError(grpclib.const.Status.UNIMPLEMENTED)
+
+    async def fetch_season_info(
+        self, req_season_info: "ReqSeasonInfo"
+    ) -> "ResSeasonInfo":
+        raise grpclib.GRPCError(grpclib.const.Status.UNIMPLEMENTED)
+
+    async def fetch_season_leaderboard(
+        self, req_season_leaderboard: "ReqSeasonLeaderboard"
+    ) -> "ResSeasonLeaderboard":
         raise grpclib.GRPCError(grpclib.const.Status.UNIMPLEMENTED)
 
     async def fetch_seer_info(self, req_common: "ReqCommon") -> "ResFetchSeerInfo":
@@ -20843,6 +21195,11 @@ class LobbyBase(ServiceBase):
     ) -> "ResCommon":
         raise grpclib.GRPCError(grpclib.const.Status.UNIMPLEMENTED)
 
+    async def set_rank_display_preference(
+        self, req_set_rank_display_preference: "ReqSetRankDisplayPreference"
+    ) -> "ResCommon":
+        raise grpclib.GRPCError(grpclib.const.Status.UNIMPLEMENTED)
+
     async def set_verified_hidden(
         self, req_set_verified_hidden: "ReqSetVerifiedHidden"
     ) -> "ResCommon":
@@ -21416,6 +21773,13 @@ class LobbyBase(ServiceBase):
         response = await self.check_privacy(request)
         await stream.send_message(response)
 
+    async def __rpc_chest_new_activity_select(
+        self, stream: "grpclib.server.Stream[ReqChestNewActivitySelect, ResCommon]"
+    ) -> None:
+        request = await stream.recv_message()
+        response = await self.chest_new_activity_select(request)
+        await stream.send_message(response)
+
     async def __rpc_client_message(
         self, stream: "grpclib.server.Stream[ReqClientMessage, ResCommon]"
     ) -> None:
@@ -21510,6 +21874,13 @@ class LobbyBase(ServiceBase):
     ) -> None:
         request = await stream.recv_message()
         response = await self.compose_shard(request)
+        await stream.send_message(response)
+
+    async def __rpc_confirm_peak_season(
+        self, stream: "grpclib.server.Stream[ReqPeakSeasonConfirm, ResCommon]"
+    ) -> None:
+        request = await stream.recv_message()
+        response = await self.confirm_peak_season(request)
         await stream.send_message(response)
 
     async def __rpc_create_alipay_app_order(
@@ -22176,6 +22547,13 @@ class LobbyBase(ServiceBase):
         response = await self.fetch_character_info(request)
         await stream.send_message(response)
 
+    async def __rpc_fetch_chest_info(
+        self, stream: "grpclib.server.Stream[ReqCommon, ResFetchChestInfo]"
+    ) -> None:
+        request = await stream.recv_message()
+        response = await self.fetch_chest_info(request)
+        await stream.send_message(response)
+
     async def __rpc_fetch_client_value(
         self, stream: "grpclib.server.Stream[ReqCommon, ResClientValue]"
     ) -> None:
@@ -22561,6 +22939,13 @@ class LobbyBase(ServiceBase):
         response = await self.fetch_oauth2_info(request)
         await stream.send_message(response)
 
+    async def __rpc_fetch_peak_season_data(
+        self, stream: "grpclib.server.Stream[ReqCommon, ResPeakSeasonData]"
+    ) -> None:
+        request = await stream.recv_message()
+        response = await self.fetch_peak_season_data(request)
+        await stream.send_message(response)
+
     async def __rpc_fetch_phone_login_bind(
         self, stream: "grpclib.server.Stream[ReqCommon, ResFetchPhoneLoginBind]"
     ) -> None:
@@ -22687,6 +23072,21 @@ class LobbyBase(ServiceBase):
     ) -> None:
         request = await stream.recv_message()
         response = await self.fetch_room(request)
+        await stream.send_message(response)
+
+    async def __rpc_fetch_season_info(
+        self, stream: "grpclib.server.Stream[ReqSeasonInfo, ResSeasonInfo]"
+    ) -> None:
+        request = await stream.recv_message()
+        response = await self.fetch_season_info(request)
+        await stream.send_message(response)
+
+    async def __rpc_fetch_season_leaderboard(
+        self,
+        stream: "grpclib.server.Stream[ReqSeasonLeaderboard, ResSeasonLeaderboard]",
+    ) -> None:
+        request = await stream.recv_message()
+        response = await self.fetch_season_leaderboard(request)
         await stream.send_message(response)
 
     async def __rpc_fetch_seer_info(
@@ -23915,6 +24315,13 @@ class LobbyBase(ServiceBase):
         response = await self.set_random_character(request)
         await stream.send_message(response)
 
+    async def __rpc_set_rank_display_preference(
+        self, stream: "grpclib.server.Stream[ReqSetRankDisplayPreference, ResCommon]"
+    ) -> None:
+        request = await stream.recv_message()
+        response = await self.set_rank_display_preference(request)
+        await stream.send_message(response)
+
     async def __rpc_set_verified_hidden(
         self, stream: "grpclib.server.Stream[ReqSetVerifiedHidden, ResCommon]"
     ) -> None:
@@ -24604,6 +25011,12 @@ class LobbyBase(ServiceBase):
                 ReqCheckPrivacy,
                 ResCommon,
             ),
+            "/lq.Lobby/chestNewActivitySelect": grpclib.const.Handler(
+                self.__rpc_chest_new_activity_select,
+                grpclib.const.Cardinality.UNARY_UNARY,
+                ReqChestNewActivitySelect,
+                ResCommon,
+            ),
             "/lq.Lobby/clientMessage": grpclib.const.Handler(
                 self.__rpc_client_message,
                 grpclib.const.Cardinality.UNARY_UNARY,
@@ -24680,6 +25093,12 @@ class LobbyBase(ServiceBase):
                 self.__rpc_compose_shard,
                 grpclib.const.Cardinality.UNARY_UNARY,
                 ReqComposeShard,
+                ResCommon,
+            ),
+            "/lq.Lobby/confirmPeakSeason": grpclib.const.Handler(
+                self.__rpc_confirm_peak_season,
+                grpclib.const.Cardinality.UNARY_UNARY,
+                ReqPeakSeasonConfirm,
                 ResCommon,
             ),
             "/lq.Lobby/createAlipayAppOrder": grpclib.const.Handler(
@@ -25216,6 +25635,12 @@ class LobbyBase(ServiceBase):
                 ReqCommon,
                 ResCharacterInfo,
             ),
+            "/lq.Lobby/fetchChestInfo": grpclib.const.Handler(
+                self.__rpc_fetch_chest_info,
+                grpclib.const.Cardinality.UNARY_UNARY,
+                ReqCommon,
+                ResFetchChestInfo,
+            ),
             "/lq.Lobby/fetchClientValue": grpclib.const.Handler(
                 self.__rpc_fetch_client_value,
                 grpclib.const.Cardinality.UNARY_UNARY,
@@ -25528,6 +25953,12 @@ class LobbyBase(ServiceBase):
                 ReqFetchOauth2,
                 ResFetchOauth2,
             ),
+            "/lq.Lobby/fetchPeakSeasonData": grpclib.const.Handler(
+                self.__rpc_fetch_peak_season_data,
+                grpclib.const.Cardinality.UNARY_UNARY,
+                ReqCommon,
+                ResPeakSeasonData,
+            ),
             "/lq.Lobby/fetchPhoneLoginBind": grpclib.const.Handler(
                 self.__rpc_fetch_phone_login_bind,
                 grpclib.const.Cardinality.UNARY_UNARY,
@@ -25629,6 +26060,18 @@ class LobbyBase(ServiceBase):
                 grpclib.const.Cardinality.UNARY_UNARY,
                 ReqCommon,
                 ResSelfRoom,
+            ),
+            "/lq.Lobby/fetchSeasonInfo": grpclib.const.Handler(
+                self.__rpc_fetch_season_info,
+                grpclib.const.Cardinality.UNARY_UNARY,
+                ReqSeasonInfo,
+                ResSeasonInfo,
+            ),
+            "/lq.Lobby/fetchSeasonLeaderboard": grpclib.const.Handler(
+                self.__rpc_fetch_season_leaderboard,
+                grpclib.const.Cardinality.UNARY_UNARY,
+                ReqSeasonLeaderboard,
+                ResSeasonLeaderboard,
             ),
             "/lq.Lobby/fetchSeerInfo": grpclib.const.Handler(
                 self.__rpc_fetch_seer_info,
@@ -26612,6 +27055,12 @@ class LobbyBase(ServiceBase):
                 self.__rpc_set_random_character,
                 grpclib.const.Cardinality.UNARY_UNARY,
                 ReqRandomCharacter,
+                ResCommon,
+            ),
+            "/lq.Lobby/setRankDisplayPreference": grpclib.const.Handler(
+                self.__rpc_set_rank_display_preference,
+                grpclib.const.Cardinality.UNARY_UNARY,
+                ReqSetRankDisplayPreference,
                 ResCommon,
             ),
             "/lq.Lobby/setVerifiedHidden": grpclib.const.Handler(
