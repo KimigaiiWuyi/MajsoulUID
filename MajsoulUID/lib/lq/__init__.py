@@ -2968,6 +2968,7 @@ class RecordPlayerResult(betterproto.Message):
     final_mr: int = betterproto.uint32_field(16)
     origin_mr_rank: int = betterproto.uint32_field(17)
     peak_template_id: int = betterproto.uint32_field(18)
+    rank_display_preference: int = betterproto.uint32_field(19)
 
 
 @dataclass(eq=False, repr=False)
@@ -8901,6 +8902,7 @@ class ResFetchAccountInfoExtraAccountInfoGameRecordAccountGameResult(
     final_mr: int = betterproto.uint32_field(11)
     origin_mr_rank: int = betterproto.uint32_field(12)
     peak_template_id: int = betterproto.uint32_field(13)
+    rank_display_preference: int = betterproto.uint32_field(14)
 
 
 @dataclass(eq=False, repr=False)
